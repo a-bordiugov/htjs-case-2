@@ -1,0 +1,163 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family:
+    "Chivo",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  background: linear-gradient(135deg, #fff7e8 0%, #ffe6cf 50%, #ffd9b5 100%);
+  padding: 20px;
+}
+
+/* Карточка счетчика */
+.counter-app {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background: rgba(255, 248, 235, 0.85);
+  border-radius: 48px;
+  padding: 2rem 2rem 2rem 2rem;
+  box-shadow:
+    0 20px 35px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.05),
+    0 0 0 1px rgba(255, 245, 220, 0.8);
+  width: 100%;
+  max-width: 520px;
+  transition: all 0.2s ease;
+}
+
+/* Окошко результата */
+.result-window {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.counter-value {
+  font-size: 5.5rem;
+  font-weight: 800;
+  font-family: "Rubik", "Overlock", monospace;
+  background: #fef6e8;
+  border-radius: 2.5rem;
+  padding: 0.5rem 1rem;
+  display: inline-block;
+  min-width: 180px;
+  letter-spacing: 2px;
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.02),
+    0 8px 20px rgba(0, 0, 0, 0.05);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.1s ease;
+  /* начальный фон для нуля (красный будет позже через js, но резерв — нейтральный светлый) */
+  background-color: #ffe0b5;
+  color: #3b2c1f;
+  border: 1px solid #ffdbb5;
+}
+
+/* Блок кнопок */
+.buttons-panel {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+/* Кнопки */
+.counter-btn {
+  font-size: 2.8rem;
+  font-weight: bold;
+  width: 80px;
+  height: 80px;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #fefaf5, #f7ede2);
+  color: #5e3e2b;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  box-shadow: 0 5px 0 #d9c2a8;
+  font-family: "Overlock", monospace;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffe5ce;
+}
+
+.counter-btn:active:not(:disabled) {
+  border: 1px solid #b08966;
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #d9c2a8;
+}
+
+/* Неактивное состояние кнопок */
+.counter-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: translateY(0);
+  background: linear-gradient(145deg, #e3d9cf, #d6cbbc);
+  box-shadow: 0 3px 0 #b7a186;
+  filter: grayscale(0.05);
+  color: #6f5a48;
+}
+
+/* Ховер для активных кнопок */
+.counter-btn:not(:disabled):hover {
+  background: linear-gradient(145deg, #ffffff, #fcf2e6);
+  transform: scale(0.97);
+  box-shadow: 0 3px 0 #d9c2a8;
+}
+
+/* Блок для сообщения о лимитах */
+.extreme-message {
+  position: absolute;
+  top: -4rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 12px 16px;
+  align-items: stretch;
+  border-radius: 60px;
+  background: #fff1e2;
+  color: #b45f2b;
+  transition: all 0.2s;
+  font-family: "Chivo", monospace;
+  letter-spacing: 0.3px;
+  border: 1px solid #ff9d45;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  opacity: 0;
+}
+
+/* Декоративная метка */
+.counter-label {
+  text-align: center;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #b4794b;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+  .counter-app {
+    padding: 1.5rem;
+  }
+  .counter-btn {
+    width: 70px;
+    height: 70px;
+    font-size: 2.4rem;
+  }
+  .counter-value {
+    font-size: 3.8rem;
+    min-width: 140px;
+  }
+}
